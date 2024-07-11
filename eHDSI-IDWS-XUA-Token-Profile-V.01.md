@@ -6,7 +6,7 @@
 |-------------|--------------|-------------|
 | 0.1         | CHG          | First draft |
 
-# Introduction <TODO>
+# Introduction \<TODO\>
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
 
@@ -19,7 +19,7 @@ Profile
 
 *Same attributes in both 1) and 2)*
 
-# Generic SAML assertion structure <TODO>
+# Generic SAML assertion structure \<TODO\>
 
 ## Subject
 
@@ -48,7 +48,7 @@ The following attributes are employed in this profile.
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
 | XUA Patient Id (fra TRC assertion) | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
-| NSIS AssuranceLevel | https://data.gov.dk/concept/core/nsis/loa | Yes\* |
+| NSIS AssuranceLevel | http<area>s://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
 | EHDSI CountryOfCare | urn:dk:healthcare:saml:CountryOfCare | Yes |
@@ -57,25 +57,18 @@ The following attributes are employed in this profile.
 
 ## Attribute descriptions
 
-**XSPA Subject (Mandatory)**
+**XSPA Subject (Mandatory)**<br>
+Navnet på sundhedspersonen som behandler borgeren. Påkrævet.<br>
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Logging (also to MinLog)
 
-Navnet på sundhedspersonen som behandler borgeren. Påkrævet.
+**XSPA Role (Mandatory)**<br>
+Rolle for sundhedspersonen som behandler borgeren. Påkrævet. Har fast udfaldsrum (apoteker, læge etc.)<br>
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Access control
 
-*Anvendelse i en dansk kontekst*: Logning (også MinLog).
-
-*Forslag*: Videreføres i uforandret form.
-
-**XSPA Role (Mandatory)**
-
-Rolle for sundhedspersonen som behandler borgeren. Påkrævet. Har fast
-udfaldsrum (apoteker, læge etc.)
-
-*Anvendelse i en dansk kontekst*: Adgangsstyring
-
-*Forslag*: Videreføres i uforandret form.
-
-**XSPA permissions**
-
+**XSPA permissions (Optional)**<br>
+<br>
 En optionel angivelse af brugerens rettigheder tildelt jf.
 behandlingslandet regler. Fast værdirum. Der er defineret et minimumssæt
 af rettigheder for de enkelte DSI use cases. Rettighederne supplerer den
@@ -83,78 +76,68 @@ strukturelle rolle – dvs. i de tilfælde hvor brugeren gennem
 strukturelle rolle ikke vil have adgang jf. dansk lovgivning, <u>kan</u>
 (men ikke skal!) der gives adgang på baggrund af medsendte rettigheder
 fra behandlingslandet.
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Access control 
 
-*Anvendelse i en dansk kontekst*: Adgangsstyring.
-
-*Forslag*: Videreføres i uforandret form. (Lad det være op til servicen
-at afgøre hvorvidt der gives adgang eller ej)
-
-**EHDSI OnBehalfOf**
-
+**EHDSI OnBehalfOf (Optional)**<br>
+<br>
 En optionel angivelse af at brugeren handler på vegne af en anden
 behandler. Angives som strukturel rolle for den anden behandler som har
 delegeret adgangen. (Navnet på den delegerende fremgår dog ikke nogen
 steder, så det kan ikke logges ☹)
 
-*Anvendelse i en dansk kontekst*: Adgangsstyring.
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Access control 
 
-*Forslag*: Videreføres i uforandret form. (Lad det være op til servicen
-at afgøre hvorvidt der gives adgang eller ej)
-
-**XSPA Organization**
-
+**XSPA Organization (Optional)**<br>
+<br>
 En optionel angivelse af brugeren organisation, burde kun angives når
 det forskelligt fra XSPA Locality.
 
-*Anvendelse i en dansk kontekst*: Logning (også MinLog).
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Logging (also to MinLog)
 
-*Forslag*: Videreføres i uforandret form.
-
-**XSPA Organization Id (Mandatory)**
-
+**XSPA Organization Id (Mandatory)**<br>
+<br>
 Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
 Er påkrævet.
 
-*Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Logging *Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
 selv ikke mening i en dansk kontekst, men er den eneste kodede værdi der
 udpeger brugerens organisation som ikke er optionel.
 
-*Forslag*: Videreføres i uforandret form.  
-
-**EHDSI Healthcare Facility Type (Mandatory)**
-
+**EHDSI Healthcare Facility Type (Mandatory)**<br>
+<br>
 En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 'Pharmacy' etc.). Påkrævet.
 
-*Anvendelse i en dansk kontekst*: Logning (også MinLog).
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Logging (also to MinLog)
 
-*Forslag*: Videreføres i uforandret form.
-
-**XSPA Purpose of Use (Mandatory)**
-
+**XSPA Purpose of Use (Mandatory)**<br>
+<br>
 Konteksten for adgangen, som kan have to faste værdier: "Alm.
 behandling", "Værdispring (emergency)". Påkrævet.
 
-*Anvendelse i en dansk kontekst*: Adgangsstyring og logning (også
-MinLog).
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Access control and logging (also to MinLog)
 
-*Forslag*: Videreføres i uforandret form.
-
-**XSPA Locality (Mandatory)**
-
+**XSPA Locality (Mandatory)**<br>
+<br>
 Navnet på behandlingsstedet. Påkrævet.
 
-*Anvendelse i en dansk kontekst*: Logning (også MinLog).
+*Source:* HP assertion from NCP-B<br>
+*Suggested usage:* Logging (also to MinLog)
 
-*Forslag*: Videreføres i uforandret form.
-
-**XUA Patient Id (Mandatory)**
-
+**XUA Patient Id (Mandatory)**<br>
+<br>
 En unik patient Id for borgeren i en dansk kontekst. For nu CPR
 nummeret, på sigt måske også eCPR-numre. Påkrævet, uddrages af Treatment
 Relationship Confirmation tokenet.
 
-*Anvendelse i en dansk kontekst*: Adgangsstyring.
+*Source:* TRC assertion from NCP-B<br>
+*Suggested usage:* Access control
 
 *Forslag*: Attributten skal kunne tolkes af STS og FMK mm. som skal
 kunne uddrage CPR nummeret. Den danske NCP danner selv en patient id som
@@ -169,20 +152,28 @@ CPR-registeret anvendes '1.2.208.176.1.2'
 
 For eksempel:
 
-\<saml:Attribute
-Name="urn:oasis:names:tc:xacml:2.0:resource:resource-id"\>
+```
+<saml:Attribute Name="urn:oasis:names:tc:xacml:2.0:resource:resource-id">
+  <saml:AttributeValue>2512484916^^^&amp;1.2.208.176.1.2&amp;ISO</saml:AttributeValue>
+</saml:Attribute>
+```
 
-\<saml:AttributeValue\>2512484916^^^&amp;1.2.208.176.1.2&amp;ISO\</saml:AttributeValue\>
+**NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)**<br> 
+<br>
+*Source:*<br> 
+*Suggested usage:* Logging (also to MinLog)
 
-\</saml:Attribute\>
+**IDWS XUA SpecVersion (Mandatory)**<br>
+<br>
+*Source:* -<br>
+*Suggested usage:* Protocol handling
 
-** NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)** 
+**EHDSI CountryOfCare (Mandatory)**<br>
+<br>
+*Source:*<br>
+*Suggested usage:* Logging (also to MinLog)
 
-
-**IDWS XUA SpecVersion (Mandatory)**
-**EHDSI CountryOfCare (Mandatory)**
-
-# Example Token (non-normative)
+# Example Token (non-normative) \<TODO\>
 
 # References
 
