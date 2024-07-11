@@ -55,7 +55,7 @@ The following attributes are employed in this profile.
 
 \* Either an NSIS or an NIST AssuranceLevel must be included, but not both.
 
-## Attribute descriptions
+## Attribute descriptions \<Work in Progress\>
 
 **XSPA Subject (Mandatory)**
 
