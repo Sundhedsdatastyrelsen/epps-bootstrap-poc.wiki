@@ -6,7 +6,7 @@
 |-------------|--------------|-------------|
 | 0.1         | CHG          | First draft |
 
-# Introduction
+# Introduction <TODO>
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
 
@@ -19,7 +19,7 @@ Profile
 
 *Same attributes in both 1) and 2)*
 
-# Generic SAML assertion structure
+# Generic SAML assertion structure <TODO>
 
 ## Subject
 
@@ -34,17 +34,12 @@ Profile
 *'STS' for bootstrap token or 'WSP' for idws token*
 
 # SAML attributes
-
-Attributterne fra HP assertionen med en angivelse af hvorvidt de er
-mandatory eller ej.
+The following attributes are employed in this profile.
 
 | **Friendly Name** | **Name** | **Mandatory** |
 |----|----|:--:|
-| ~~XCA Home Community~~ | ~~urn:ihe:iti:xca:2010:homeCommunityId~~ | ~~No~~ |
-| ~~XSPA National Provider~~ | ~~urn:oasis:names:tc:xspa:1.0:subject:npi~~ | ~~No~~ |
 | XSPA Subject | urn:oasis:names:tc:xspa:1.0:subject:subject-id | Yes |
 | XSPA Role | urn:oasis:names:tc:xacml:2.0:subject:role | Yes |
-| ~~HITSP Clinical Speciality~~ | ~~urn:ehdsi:names:wp3.4:subject:clinical-speciality~~ | ~~No~~ |
 | XSPA permissions | urn:oasis:names:tc:xspa:1.0:subject:hl7:permission | No |
 | EHDSI OnBehalfOf | urn:ehdsi:names:subject:on-behalf-of | No |
 | XSPA Organization | urn:oasis:names:tc:xspa:1.0:subject:organization | No |
@@ -53,48 +48,16 @@ mandatory eller ej.
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
 | XUA Patient Id (fra TRC assertion) | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
-
-Der forudsættes, at NCP'er som Danmark indgår aftaler med lever op til
-EIDAS forordningen og kan præstere et sikringsniveau
-'Substantial'/'Betydelig' for deres brugere.
-
-Derfor indgår der:
-
-| **Friendly Name** | **Name** | **Mandatory** |
-|----|----|:--:|
 | NSIS AssuranceLevel | https://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
-| SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
+| IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
+| EHDSI CountryOfCare | urn:dk:healthcare:saml:CountryOfCare | Yes |
 
-\* Enten NSIS eller NIST AssuranceLevel
+\* Either an NSIS or NIST AssuranceLevel must be included, but not both.
 
-Det ser ikke ud til at behandlingslandet fremgår nogen steder (måske
-implicit igennem navnet på behandlingsstedet). Har vi ikke brug for et
-'behandlingsland' attribut til at kunne danne meningsfulde indgange til
-borgernes MinLog??
+## Attribute descriptions
 
-## Gennemgang af de enkelte attributter
-
-**XCA Home Community**
-
-En unik OID/URN for brugerens "organisation" tildelt af
-behandlings-landet.
-
-*Anvendelse i en dansk kontekst*: Logning? Attributten er optionel og
-URN/OID'et giver ikke meget mening i en dansk kontekst.
-
-*Forslag*: Inkluderes/videreføres ikke, men logges i NCP.
-
-**XSPA National Provider**
-
-Ligeledes et optionelt nationalt id for "behandlingsorganisationen".
-
-*Anvendelse i en dansk kontekst*: Logning? Attributværdieng giver ikke
-meget mening i en dansk kontekst.
-
-*Forslag*: Inkluderes/videreføres ikke, men logges i NCP.
-
-**XSPA Subject**
+**XSPA Subject (Mandatory)**
 
 Navnet på sundhedspersonen som behandler borgeren. Påkrævet.
 
@@ -102,7 +65,7 @@ Navnet på sundhedspersonen som behandler borgeren. Påkrævet.
 
 *Forslag*: Videreføres i uforandret form.
 
-**XSPA Role**
+**XSPA Role (Mandatory)**
 
 Rolle for sundhedspersonen som behandler borgeren. Påkrævet. Har fast
 udfaldsrum (apoteker, læge etc.)
@@ -110,13 +73,6 @@ udfaldsrum (apoteker, læge etc.)
 *Anvendelse i en dansk kontekst*: Adgangsstyring
 
 *Forslag*: Videreføres i uforandret form.
-
-**HITSP Clinical Speciality  
-**En optionel angivelse af brugerens kliniske speciale.
-
-*Anvendelse i en dansk kontekst*: Måske logning? Er det relevant?
-
-*Forslag*: Inkluderes/videreføres ikke.
 
 **XSPA permissions**
 
@@ -154,7 +110,7 @@ det forskelligt fra XSPA Locality.
 
 *Forslag*: Videreføres i uforandret form.
 
-**XSPA Organization Id**
+**XSPA Organization Id (Mandatory)**
 
 Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
 Er påkrævet.
@@ -164,10 +120,8 @@ selv ikke mening i en dansk kontekst, men er den eneste kodede værdi der
 udpeger brugerens organisation som ikke er optionel.
 
 *Forslag*: Videreføres i uforandret form.  
-*Alternativ*: Videreføres i nyt format hvor landekoden for
-behandlingslandet indgår.
 
-**EHDSI Healthcare Facility Type**
+**EHDSI Healthcare Facility Type (Mandatory)**
 
 En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 'Pharmacy' etc.). Påkrævet.
@@ -176,7 +130,7 @@ En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 
 *Forslag*: Videreføres i uforandret form.
 
-**XSPA Purpose of Use**
+**XSPA Purpose of Use (Mandatory)**
 
 Konteksten for adgangen, som kan have to faste værdier: "Alm.
 behandling", "Værdispring (emergency)". Påkrævet.
@@ -186,7 +140,7 @@ MinLog).
 
 *Forslag*: Videreføres i uforandret form.
 
-**XSPA Locality**
+**XSPA Locality (Mandatory)**
 
 Navnet på behandlingsstedet. Påkrævet.
 
@@ -194,7 +148,7 @@ Navnet på behandlingsstedet. Påkrævet.
 
 *Forslag*: Videreføres i uforandret form.
 
-**XUA Patient Id**
+**XUA Patient Id (Mandatory)**
 
 En unik patient Id for borgeren i en dansk kontekst. For nu CPR
 nummeret, på sigt måske også eCPR-numre. Påkrævet, uddrages af Treatment
@@ -221,6 +175,12 @@ Name="urn:oasis:names:tc:xacml:2.0:resource:resource-id"\>
 \<saml:AttributeValue\>2512484916^^^&amp;1.2.208.176.1.2&amp;ISO\</saml:AttributeValue\>
 
 \</saml:Attribute\>
+
+** NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)** 
+
+
+**IDWS XUA SpecVersion (Mandatory)**
+**EHDSI CountryOfCare (Mandatory)**
 
 # Example Token (non-normative)
 
