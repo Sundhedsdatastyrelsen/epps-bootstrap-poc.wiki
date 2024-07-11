@@ -53,19 +53,57 @@ The following attributes are employed in this profile.
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
 | EHDSI CountryOfCare | urn:dk:healthcare:saml:CountryOfCare | Yes |
 
-\* Either an NSIS or NIST AssuranceLevel must be included, but not both.
+\* Either an NSIS or an NIST AssuranceLevel must be included, but not both.
 
 ## Attribute descriptions
 
-**XSPA Subject (Mandatory)**<br>
-Navnet på sundhedspersonen som behandler borgeren. Påkrævet.<br>
-*Source:* HP assertion from NCP-B<br>
+**XSPA Subject (Mandatory)**
+
+The name of the healthcare professional treating the patient as a string-value.
+
+*Source:* HP assertion from NCP-B
+
 *Suggested usage:* Logging (also to MinLog)
 
-**XSPA Role (Mandatory)**<br>
-Rolle for sundhedspersonen som behandler borgeren. Påkrævet. Har fast udfaldsrum (apoteker, læge etc.)<br>
-*Source:* HP assertion from NCP-B<br>
+Example:
+```
+<saml:Attribute Name="urn:oasis:names:tc:xspa:1.0:subject:subject-id">
+  <saml:AttributeValue>Alfonso Gonzalez</saml:AttributeValue>
+</saml:Attribute>
+```
+
+**XSPA Role (Mandatory)**
+
+The role of the healthcare professional treating the patient encoded according to XXXXXXX. Must be set to one of following values from the ISCO-08 code system:
+
+| **Code** | **Display Name** |
+|----|----|
+|221| Medical Doctors| 
+|2221| Nursing professionals|
+|2222| Midwifery professionals|
+|2262| Pharmacists|
+|3213| Pharmaceutical technicians and assistants|
+|2261| Dentists|
+|2264| Physiotherapists|
+|2265| Dieticians and nutritionists|
+|2266| Audiologists and speech therapists|
+|2267| Optometrists and ophthalmic opticians|
+|3211| Medical imaging and therapeutic equipment technicians|
+|2269| Health professionals not elsewhere classified|
+|44| Other Clerical Support Workers|
+
+*Source:* HP assertion from NCP-B
+
 *Suggested usage:* Access control
+
+Example:
+```
+<saml:Attribute Name="urn:oasis:names:tc:xacml:2.0:subject:role">
+  <saml:AttributeValue>
+    <Role xmlns="urn:hl7-org:v3" code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
+  </saml:AttributeValue>
+</saml:Attribute>
+```
 
 **XSPA permissions (Optional)**<br>
 <br>
@@ -100,7 +138,6 @@ det forskelligt fra XSPA Locality.
 **XSPA Organization Id (Mandatory)**<br>
 <br>
 Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
-Er påkrævet.
 
 *Source:* HP assertion from NCP-B<br>
 *Suggested usage:* Logging *Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
@@ -110,7 +147,7 @@ udpeger brugerens organisation som ikke er optionel.
 **EHDSI Healthcare Facility Type (Mandatory)**<br>
 <br>
 En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
-'Pharmacy' etc.). Påkrævet.
+'Pharmacy' etc.).
 
 *Source:* HP assertion from NCP-B<br>
 *Suggested usage:* Logging (also to MinLog)
@@ -118,14 +155,14 @@ En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 **XSPA Purpose of Use (Mandatory)**<br>
 <br>
 Konteksten for adgangen, som kan have to faste værdier: "Alm.
-behandling", "Værdispring (emergency)". Påkrævet.
+behandling", "Værdispring (emergency)".
 
 *Source:* HP assertion from NCP-B<br>
 *Suggested usage:* Access control and logging (also to MinLog)
 
 **XSPA Locality (Mandatory)**<br>
 <br>
-Navnet på behandlingsstedet. Påkrævet.
+Navnet på behandlingsstedet.
 
 *Source:* HP assertion from NCP-B<br>
 *Suggested usage:* Logging (also to MinLog)
@@ -133,7 +170,7 @@ Navnet på behandlingsstedet. Påkrævet.
 **XUA Patient Id (Mandatory)**<br>
 <br>
 En unik patient Id for borgeren i en dansk kontekst. For nu CPR
-nummeret, på sigt måske også eCPR-numre. Påkrævet, uddrages af Treatment
+nummeret, på sigt måske også eCPR-numre. Uddrages af Treatment
 Relationship Confirmation tokenet.
 
 *Source:* TRC assertion from NCP-B<br>
