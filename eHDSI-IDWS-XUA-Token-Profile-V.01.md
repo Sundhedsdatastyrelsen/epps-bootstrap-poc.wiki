@@ -2,8 +2,8 @@
 
 # Document History 
 
-| **Version** | **Initials** | **Changes**  | **Date**   |
-|-------------|--------------|--------------|------------|
+| **Version** | **Initials** | **Changes** | **Date**   |
+|:------------|:-------------|:-------------|:-----------|
 | 0.1         | CHG          | First draft  | 11.06.2024 |
 | 0.2         | CHG          | Second draft | 28.08.2024 |
 
@@ -27,17 +27,17 @@ The `NameID` field (including its `Format` attribute) MUST be preserved as issue
 
 In order to be compliant with [IDWS-XUA] assertions adhering to this profile MUST be issued with `holder-of-key` semantics (where [eHDSI-SAML] is based on a `sender-vouches` approach). Thus the `SubjectConfirmation` field MUST contain the X509Certificate to which the assertion is cryptographically bound.
 
-## Lifetime (notbefore/notonorafter)
-
 ## Audience restriction
+Tokens MUST be audience restricted: 
 
-*'STS' for bootstrap token or 'WSP' for idws token*
+1) Bootstrap tokens MUST be audience restricted to the STS where they can be exchanged
+2) IDWS XUA identity tokens MUST be audience restricted to the actual service (or family of services) they give access to
 
 # SAML attributes
 The following attributes are employed in this profile.
 
 | **Friendly Name** | **Name** | **Mandatory** |
-|----|----|:--:|
+|:----|:----|:--:|
 | XSPA Subject | urn:oasis:names:tc:xspa:1.0:subject:subject-id | Yes |
 | XSPA Role | urn:oasis:names:tc:xacml:2.0:subject:role | Yes |
 | XSPA permissions | urn:oasis:names:tc:xspa:1.0:subject:hl7:permission | No |
@@ -219,14 +219,12 @@ For eksempel:
 <col style="width: 29%" />
 <col style="width: 70%" />
 </colgroup>
-<thead>
+<tbody>
 <tr>
-<th>[eHDSI-SAML]</th>
-<th><p>eHealth Digital Service Infrastructure SAML Profile v 8.0.0</p>
-<p><a
-href="https://webgate.ec.europa.eu/fpfis/wikis/display/EHDSI/SAML+Profile">https://webgate.ec.europa.eu/fpfis/wikis/display/EHDSI/SAML+Profile</a></p></th>
+<td>[eHDSI-SAML]</td>
+<td>eHealth Digital Service Infrastructure SAML Profile v 8.0.0, <a href="https://webgate.ec.europa.eu/fpfis/wikis/display/EHDSI/SAML+Profile">https://webgate.ec.europa.eu/fpfis/wikis/display/EHDSI/SAML+Profile</a></td>
 </tr>
-</thead>
+</tbody>
 <tbody>
 <tr>
 <td>[IDWS-XUA]</td>
