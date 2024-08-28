@@ -77,7 +77,7 @@ Example:
 The role of the healthcare professional treating the patient encoded according to XXXXXXX. Must be set to one of following values from the ISCO-08 code system:
 
 | **Code** | **Display Name** |
-|----|----|
+|:----|:----|
 |221| Medical Doctors| 
 |2221| Nursing professionals|
 |2222| Midwifery professionals|
