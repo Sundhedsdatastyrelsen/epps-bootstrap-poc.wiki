@@ -7,7 +7,7 @@
 | 0.1         | CHG          | First draft  | 11.06.2024 |
 | 0.2         | CHG          | Second draft | 28.08.2024 |
 
-# Introduction \<TODO\>
+# Introduction
 This token profile is based on [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector.
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
@@ -15,7 +15,6 @@ This token profile is based on [eHDSI-SAML] and defines format and processing ru
 The above example figure illustrates the intended use of the eHDSI IDWS XUA Token Profile. Thus the profile governs:
 
 1)  Bootstrap tokens issued by the Danish National Contact Point (NCP) - which are exchanged at a Security Token Server (STS)
-
 2)  IDWS XUA identity tokens issued by an STS - which give access to an actual service (not depicted)
 
 Both type of tokens feature the same set of attributes and are subject to the same processing rules, but differ in audience.
@@ -24,9 +23,9 @@ Both type of tokens feature the same set of attributes and are subject to the sa
 
 ## Subject
 
-*NameID as issued by European country NCP, backward-traceability,*
+The `NameID` field (including its `Format` attribute) MUST be preserved as issued by the European country's NCP to ensure backward-traceability.
 
-*Subject Confirmation – holder of key*
+In order to be compliant with [IDWS-XUA] assertions adhering to this profile MUST be issued with `holder-of-key` semantics (where [eHDSI-SAML] is based on a `sender-vouches` approach). Thus the `SubjectConfirmation` field MUST contain the X509Certificate to which the assertion is cryptographically bound.
 
 ## Lifetime (notbefore/notonorafter)
 
