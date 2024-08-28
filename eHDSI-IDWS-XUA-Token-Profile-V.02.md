@@ -8,7 +8,7 @@
 | 0.2         | CHG          | Second draft | 28.08.2024 |
 
 # Introduction
-This token profile is based on [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector.
+This token profile is based on [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
 
@@ -74,7 +74,7 @@ Example:
 
 **XSPA Role (Mandatory)**
 
-The role of the healthcare professional treating the patient encoded according to XXXXXXX. Must be set to one of following values from the ISCO-08 code system:
+The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). Must be set to one of following values from the ISCO-08 code system:
 
 | **Code** | **Display Name** |
 |:----|:----|
@@ -105,8 +105,9 @@ Example:
 </saml:Attribute>
 ```
 
-**XSPA permissions (Optional)**<br>
-<br>
+**XSPA permissions (Optional)**
+
+
 En optionel angivelse af brugerens rettigheder tildelt jf.
 behandlingslandet regler. Fast værdirum. Der er defineret et minimumssæt
 af rettigheder for de enkelte DSI use cases. Rettighederne supplerer den
@@ -114,66 +115,67 @@ strukturelle rolle – dvs. i de tilfælde hvor brugeren gennem
 strukturelle rolle ikke vil have adgang jf. dansk lovgivning, <u>kan</u>
 (men ikke skal!) der gives adgang på baggrund af medsendte rettigheder
 fra behandlingslandet.
-*Source:* HP assertion from NCP-B<br>
+
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Access control 
 
-**EHDSI OnBehalfOf (Optional)**<br>
-<br>
+**EHDSI OnBehalfOf (Optional)**
+
 En optionel angivelse af at brugeren handler på vegne af en anden
 behandler. Angives som strukturel rolle for den anden behandler som har
 delegeret adgangen. (Navnet på den delegerende fremgår dog ikke nogen
 steder, så det kan ikke logges ☹)
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Access control 
 
-**XSPA Organization (Optional)**<br>
-<br>
+**XSPA Organization (Optional)**
+
 En optionel angivelse af brugeren organisation, burde kun angives når
 det forskelligt fra XSPA Locality.
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Logging (also to MinLog)
 
-**XSPA Organization Id (Mandatory)**<br>
-<br>
+**XSPA Organization Id (Mandatory)**
+
 Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Logging *Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
 selv ikke mening i en dansk kontekst, men er den eneste kodede værdi der
 udpeger brugerens organisation som ikke er optionel.
 
-**EHDSI Healthcare Facility Type (Mandatory)**<br>
-<br>
+**EHDSI Healthcare Facility Type (Mandatory)**
+
 En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 'Pharmacy' etc.).
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Logging (also to MinLog)
 
-**XSPA Purpose of Use (Mandatory)**<br>
-<br>
+**XSPA Purpose of Use (Mandatory)**
+
 Konteksten for adgangen, som kan have to faste værdier: "Alm.
 behandling", "Værdispring (emergency)".
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Access control and logging (also to MinLog)
 
-**XSPA Locality (Mandatory)**<br>
-<br>
+**XSPA Locality (Mandatory)**
+
 Navnet på behandlingsstedet.
 
-*Source:* HP assertion from NCP-B<br>
+*Source:* HP assertion from NCP-B
 *Suggested usage:* Logging (also to MinLog)
 
-**XUA Patient Id (Mandatory)**<br>
-<br>
+**XUA Patient Id (Mandatory)**
+
 En unik patient Id for borgeren i en dansk kontekst. For nu CPR
 nummeret, på sigt måske også eCPR-numre. Uddrages af Treatment
 Relationship Confirmation tokenet.
 
-*Source:* TRC assertion from NCP-B<br>
+*Source:* TRC assertion from NCP-B
 *Suggested usage:* Access control
 
 *Forslag*: Attributten skal kunne tolkes af STS og FMK mm. som skal
@@ -195,19 +197,19 @@ For eksempel:
 </saml:Attribute>
 ```
 
-**NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)**<br> 
-<br>
-*Source:*<br> 
-*Suggested usage:* Logging (also to MinLog)
+**NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)** 
 
-**IDWS XUA SpecVersion (Mandatory)**<br>
-<br>
-*Source:* -<br>
+*Source:* XXXX
+*Suggested usage:* Access control
+
+**IDWS XUA SpecVersion (Mandatory)**
+
+*Source:* -
 *Suggested usage:* Protocol handling
 
-**EHDSI CountryOfCare (Mandatory)**<br>
-<br>
-*Source:*<br>
+**EHDSI CountryOfCare (Mandatory)**
+
+*Source:*
 *Suggested usage:* Logging (also to MinLog)
 
 # Example Token (non-normative) \<TODO\>
