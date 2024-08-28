@@ -1,25 +1,26 @@
-# eHDSI IDWS XUA Token Profile v01
+# eHDSI IDWS XUA Token Profile v02
 
 # Document History 
 
-| **Version** | **Initials** | **Changes** |
-|-------------|--------------|-------------|
-| 0.1         | CHG          | First draft |
+| **Version** | **Initials** | **Changes**  | **Date**   |
+|-------------|--------------|--------------|------------|
+| 0.1         | CHG          | First draft  | 11.06.2024 |
+| 0.2         | CHG          | Second draft | 28.08.2024 |
 
 # Introduction \<TODO\>
+This token profile is based on [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector.
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
 
-Example figure illustrating the intended use of the eHDSI IDWS XUA Token
-Profile
+The above example figure illustrates the intended use of the eHDSI IDWS XUA Token Profile. Thus the profile governs:
 
-1)  *Bootstrap tokens issued by NCP*
+1)  Bootstrap tokens issued by the Danish National Contact Point (NCP) - which are exchanged at a Security Token Server (STS)
 
-2)  *IDWS XUA tokens issued by STS*
+2)  IDWS XUA identity tokens issued by an STS - which give access to an actual service (not depicted)
 
-*Same attributes in both 1) and 2)*
+Both type of tokens feature the same set of attributes and are subject to the same processing rules, but differ in audience.
 
-# Generic SAML assertion structure \<TODO\>
+# Generic SAML assertion structure
 
 ## Subject
 
