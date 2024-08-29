@@ -51,7 +51,7 @@ The following attributes are employed in this profile.
 | NSIS AssuranceLevel | http<area>s://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
-| EHDSI CountryOfCare | urn:dk:healthcare:saml:CountryOfCare | Yes |
+| EHDSI CountryOfTreatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
 
 \* Either an NSIS or an NIST AssuranceLevel must be included, but not both.
 
@@ -74,7 +74,7 @@ Example:
 
 **XSPA Role (Mandatory)**
 
-The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). Must be set to one of following values from the ISCO-08 code system:
+The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). MUST be set to one of following values from the ISCO-08 code system:
 
 | **Code** | **Display Name** |
 |:----|:----|
@@ -100,15 +100,15 @@ Example:
 ```
 <saml:Attribute FriendlyName="XSPA Role" Name="urn:oasis:names:tc:xacml:2.0:subject:role">
   <saml:AttributeValue>
-    <Role xmlns="urn:hl7-org:v3" code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
+    <Role xmlns="urn:hl7-org:v3" code="2221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Nursing professionals"/>
   </saml:AttributeValue>
 </saml:Attribute>
 ```
 
 **XSPA permissions (Optional)**
-En optional list of additional permissions given to the user by the European country of treatment that complement the user's structural `XSPA Role`. Service provider MAY choose to grant the user access based on these additional permissions in cases where access would not be granted through the structural role in itself.
+En optional list of additional permissions given to the user by the European country of treatment that complement the user's structural `XSPA Role`. Service providers MAY choose to grant the user access based on these additional permissions in cases where access would not be granted through the structural role in itself.
 
-The permission list MUST be encoded as multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes:
+The permission list MUST be encoded as a multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes:
 
 |Permission code|Description|
 |:-------|:------|
@@ -136,43 +136,66 @@ Example:
 ```
 
 **EHDSI OnBehalfOf (Optional)**
-
-En optionel angivelse af at brugeren handler på vegne af en anden
-behandler. Angives som strukturel rolle for den anden behandler som har
-delegeret adgangen. (Navnet på den delegerende fremgår dog ikke nogen
-steder, så det kan ikke logges ☹)
+En optional indication that the user is acting on behalf of another user expressed through the other/delegating user's structural role. MUST be encoded as specified for `XSPA Role`. Beware that no other form of identification of the delegating user is provided. Service providers MAY choose to ignore this attribute.
 
 *Source:* HP assertion from NCP-B
 
 *Suggested usage:* Access control 
 
+Example:
+```
+<saml:Attribute FriendlyName="XSPA Role" Name="urn:oasis:names:tc:xacml:2.0:subject:role">
+  <saml:AttributeValue>
+    <Role xmlns="urn:hl7-org:v3" code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
+  </saml:AttributeValue>
+</saml:Attribute>
+```
+
 **XSPA Organization (Optional)**
-An optional string denoting the user's organization. Should only be included when the organizations differs from the location of treatment (see `XSPA Locality`).
+An optional string denoting the user's organization. Should only be included when the organization differs from the location of treatment (see `XSPA Locality`).
 
 *Source:* HP assertion from NCP-B
 
 *Suggested usage:* Logging (also to MinLog)
+
+Example:
+```
+<saml:Attribute FriendlyName="XSPA Organization" Name="urn:oasis:names:tc:xspa:1.0:subject:organization">
+  <saml:AttributeValue>Charité – Universitätsmedizin Berlin</saml:AttributeValue>
+</saml:Attribute>
+```
+
 
 **XSPA Organization Id (Mandatory)**
-
-Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
+An national identifier for the user's organization assigned by the country of treatment, expressed as a URN-encoded OID or HL7 identifier.
 
 *Source:* HP assertion from NCP-B
 
-*Suggested usage:* Logging *Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
-selv ikke mening i en dansk kontekst, men er den eneste kodede værdi der
-udpeger brugerens organisation som ikke er optionel.
+*Suggested usage:* Logging. (Note: The value in itself has not much meaning in a Danish context. However, as the only mandatory and nationally coded attribute denoting the user's organization it could be uses for backwards traceability.)
+
+Example:
+```
+<saml:Attribute FriendlyName="XSPA Organization Id" Name="urn:oasis:names:tc:xspa:1.0:subject:organization-id">
+  <saml:AttributeValue>1.3.6.1.4.1.44938</saml:AttributeValue>
+</saml:Attribute>
+```
 
 **EHDSI Healthcare Facility Type (Mandatory)**
-
-En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
-'Pharmacy' etc.).
+An mandatory string denoting the type of healthcare facility, allowed values are: `Hospital`, `Resident Physician`, `Pharmacy` and `Other`.
 
 *Source:* HP assertion from NCP-B
 
 *Suggested usage:* Logging (also to MinLog)
 
+Example:
+```
+<saml:Attribute FriendlyName="EHDSI Healthcare Facility Type" Name="urn:ehdsi:names:subject:healthcare-facility-type">
+  <saml:AttributeValue>Hospital</saml:AttributeValue>
+</saml:Attribute>
+```
+
 **XSPA Purpose of Use (Mandatory)**
+The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). possible values are `TREATMENT` and `EMERGENCY`. 
 
 Konteksten for adgangen, som kan have to faste værdier: "Alm.
 behandling", "Værdispring (emergency)".
@@ -230,7 +253,7 @@ For eksempel:
 
 *Suggested usage:* Protocol handling
 
-**EHDSI CountryOfCare (Mandatory)**
+**EHDSI CountryOfTreatment (Mandatory)**
 
 *Source:*
 
