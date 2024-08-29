@@ -51,7 +51,7 @@ The following attributes are employed in this profile.
 | NSIS AssuranceLevel | http<area>s://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
-| EHDSI CountryOfTreatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
+| EHDSI Country of Treatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
 
 \* Either an NSIS or an NIST AssuranceLevel must be included, but not both.
 
@@ -255,16 +255,32 @@ For eksempel:
 *Suggested usage:* Access control
 
 **IDWS XUA SpecVersion (Mandatory)**
+A constant value denoting the version of this specification. MUST be set to `eHDSI-IDWS-XUA-1.0`.
 
 *Source:* -
 
 *Suggested usage:* Protocol handling
 
-**EHDSI CountryOfTreatment (Mandatory)**
+Example:
+```
+<saml:Attribute FriendlyName="IDWS XUA SpecVersion" Name="urn:dk:healthcare:saml:SpecVersion">
+  <saml:AttributeValue>eHDSI-IDWS-XUA-1.0</saml:AttributeValue>
+</saml:Attribute>
+```
 
-*Source:*
+**EHDSI Country of Treatment (Mandatory)**
+The country of treatment expressed as a general purpose [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) two-letter country code (alpha-2).
+
+*Source:* Set by the Danish National Contact Point
 
 *Suggested usage:* Logging (also to MinLog)
+
+Example:
+```
+<saml:Attribute FriendlyName="EHDSI Country of Treatment" Name="urn:dk:healthcare:saml:CountryOfTreatment">
+  <saml:AttributeValue>DE</saml:AttributeValue>
+</saml:Attribute>
+```
 
 # Example Token (non-normative) \<TODO\>
 
