@@ -195,14 +195,21 @@ Example:
 ```
 
 **XSPA Purpose of Use (Mandatory)**
-The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). possible values are `TREATMENT` and `EMERGENCY`. 
-
-Konteksten for adgangen, som kan have to faste værdier: "Alm.
-behandling", "Værdispring (emergency)".
+The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3), where possible values are `TREATMENT` and `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`.
 
 *Source:* HP assertion from NCP-B
 
 *Suggested usage:* Access control and logging (also to MinLog)
+
+Example:
+```
+<saml:Attribute FriendlyName="XSPA Purpose of Use" Name=”urn:oasis:names:tc:xspa:1.0:subject:purposeofuse”>
+  <saml:AttributeValue>
+    <PurposeOfUse xmlns=”urn:hl7-org:v3” xsi:type=”CE” code=”TREATMENT”     
+                  codeSystem=”urn:oasis:names:tc:xspa:1.0”/>
+  </saml:AttributeValue>
+</saml:Attribute>
+```
 
 **XSPA Locality (Mandatory)**
 
