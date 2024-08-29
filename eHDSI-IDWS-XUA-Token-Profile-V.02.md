@@ -67,7 +67,7 @@ The name of the healthcare professional treating the patient as a string-value.
 
 Example:
 ```
-<saml:Attribute Name="urn:oasis:names:tc:xspa:1.0:subject:subject-id">
+<saml:Attribute FriendlyName="XSPA Subject" Name="urn:oasis:names:tc:xspa:1.0:subject:subject-id">
   <saml:AttributeValue>Alfonso Gonzalez</saml:AttributeValue>
 </saml:Attribute>
 ```
@@ -98,7 +98,7 @@ The role of the healthcare professional treating the patient encoded as specifie
 
 Example:
 ```
-<saml:Attribute Name="urn:oasis:names:tc:xacml:2.0:subject:role">
+<saml:Attribute FriendlyName="XSPA Role" Name="urn:oasis:names:tc:xacml:2.0:subject:role">
   <saml:AttributeValue>
     <Role xmlns="urn:hl7-org:v3" code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
   </saml:AttributeValue>
@@ -106,19 +106,34 @@ Example:
 ```
 
 **XSPA permissions (Optional)**
+En optional list of additional permissions given to the user by the European country of treatment that complement the user's structural `XSPA Role`. Service provider MAY choose to grant the user access based on these additional permissions in cases where access would not be granted through the structural role in itself.
 
+The permission list MUST be encoded as multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes:
 
-En optionel angivelse af brugerens rettigheder tildelt jf.
-behandlingslandet regler. Fast værdirum. Der er defineret et minimumssæt
-af rettigheder for de enkelte DSI use cases. Rettighederne supplerer den
-strukturelle rolle – dvs. i de tilfælde hvor brugeren gennem
-strukturelle rolle ikke vil have adgang jf. dansk lovgivning, <u>kan</u>
-(men ikke skal!) der gives adgang på baggrund af medsendte rettigheder
-fra behandlingslandet.
+|Permission code|Description|
+|:-------|:------|
+|POE-006| Change/Discontinue/Refill Outpatient Prescription Order|
+|PRD-003| Review Medical History|
+|PRD-004| Review Existing Orders|
+|PRD-005| Review Vital Signs/Patient Measurements|
+|PRD-006| Patient Identification and Lookup|
+|PRD-010| Review Patient Medications|
+|PRD-016| Review Problem List|
+|PPD-032| New Consents and Authorizations|
+|PPD-033| Edit/Addend/Sign Consents and Authorizations|
+|PPD-046| Record Medication Administration Record|
 
 *Source:* HP assertion from NCP-B
 
-*Suggested usage:* Access control 
+*Suggested usage:* Access control. 
+
+Example:
+```
+<saml:Attribute FriendlyName="Hl7 Permissions" Name="urn:oasis:names:tc:xspa:1.0:subject:hl7:permission">
+  <saml:AttributeValue>urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:PRD-004</saml:AttributeValue>
+  <saml:AttributeValue>urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:PRD-010</saml:AttributeValue>
+</saml:Attribute>
+```
 
 **EHDSI OnBehalfOf (Optional)**
 
@@ -132,9 +147,7 @@ steder, så det kan ikke logges ☹)
 *Suggested usage:* Access control 
 
 **XSPA Organization (Optional)**
-
-En optionel angivelse af brugeren organisation, burde kun angives når
-det forskelligt fra XSPA Locality.
+An optional string denoting the user's organization. Should only be included when the organizations differs from the location of treatment (see `XSPA Locality`).
 
 *Source:* HP assertion from NCP-B
 
