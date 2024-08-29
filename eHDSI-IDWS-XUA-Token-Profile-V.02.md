@@ -48,7 +48,7 @@ The following attributes are employed in this profile.
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
 | XUA Patient Id (fra TRC assertion) | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
-| NSIS AssuranceLevel | http<area>s://data.gov.dk/concept/core/nsis/loa | Yes\* |
+| NSIS AssuranceLevel | https://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
 | EHDSI Country of Treatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
@@ -213,11 +213,18 @@ Example:
 
 **XSPA Locality (Mandatory)**
 
-Navnet på behandlingsstedet.
+The name of the patient treatment location as a string value.
 
 *Source:* HP assertion from NCP-B
 
 *Suggested usage:* Logging (also to MinLog)
+
+Example:
+```
+<saml:Attribute FriendlyName="XSPA Locality" Name="urn:oasis:names:tc:xspa:1.0:environment:locality">
+  <saml:AttributeValue>Pharmacie de Saint-Paul-de-Vence</saml:AttributeValue>
+</saml:Attribute>
+```
 
 **XUA Patient Id (Mandatory)**
 
@@ -248,11 +255,32 @@ For eksempel:
 </saml:Attribute>
 ```
 
-**NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)** 
+**NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)**
 
-*Source:* XXXX
+The overall level of assurance of the authentication, preferably expressed through an NSIS AssuranceLevel. Token issuers that are not [NSIS] compliant MUST use a NIST AssuranceLevel.
+
+For NSIS AssuranceLevels allowed values are `Low`, `Substantial` and `High`.
+
+For NIST AssuranceLevels allowed values are `1`, `2`, and `3`.
+
+*Source:* Set by the token issuer based on rules and guidelines from [NSIS] and [NIST].
 
 *Suggested usage:* Access control
+
+NSIS Example:
+```
+<saml:Attribute Name="https://data.gov.dk/concept/core/nsis/loa">
+  <saml:AttributeValue>Substantial</saml:AttributeValue>
+</saml:Attribute>
+```
+
+NIST Example:
+```
+<saml:Attribute Name="dk:gov:saml:attribute:AssuranceLevel">
+  <saml:AttributeValue>3</saml:AttributeValue>
+</saml:Attribute>
+```
+
 
 **IDWS XUA SpecVersion (Mandatory)**
 A constant value denoting the version of this specification. MUST be set to `eHDSI-IDWS-XUA-1.0`.
@@ -269,6 +297,7 @@ Example:
 ```
 
 **EHDSI Country of Treatment (Mandatory)**
+
 The country of treatment expressed as a general purpose [ISO 3166](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) two-letter country code (alpha-2).
 
 *Source:* Set by the Danish National Contact Point
@@ -302,6 +331,14 @@ Example:
 <td>[IDWS-XUA]</td>
 <td>Sundhedsdatastyrelsen IDWS XUA – Common SAML attributes for
 Healthcare v092</td>
+</tr>
+<tr>
+<td>[NIST]</td>
+<td>NIST Special Publication 800-63-3 Digital Identity Guidelines, <a href="https://pages.nist.gov/800-63-3/sp800-63-3.html">https://pages.nist.gov/800-63-3/sp800-63-3.html</a></td>
+</tr>
+<tr>
+<td>[NSIS]</td>
+<td>National Standard for Identiteters Sikringsniveauer (NSIS), <a href="https://digst.dk/it-loesninger/standarder/nsis/">https://digst.dk/it-loesninger/standarder/nsis/</a></td>
 </tr>
 </tbody>
 </table>
