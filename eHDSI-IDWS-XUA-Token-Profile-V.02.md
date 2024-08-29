@@ -48,7 +48,7 @@ The following attributes are employed in this profile.
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
 | XUA Patient Id (fra TRC assertion) | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
-| NSIS AssuranceLevel | https://data.gov.dk/concept/core/nsis/loa | Yes\* |
+| NSIS AssuranceLevel | htt</area>ps://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
 | EHDSI Country of Treatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
