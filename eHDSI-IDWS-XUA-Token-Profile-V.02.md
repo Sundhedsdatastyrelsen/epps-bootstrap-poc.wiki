@@ -117,6 +117,7 @@ strukturelle rolle ikke vil have adgang jf. dansk lovgivning, <u>kan</u>
 fra behandlingslandet.
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Access control 
 
 **EHDSI OnBehalfOf (Optional)**
@@ -127,6 +128,7 @@ delegeret adgangen. (Navnet på den delegerende fremgår dog ikke nogen
 steder, så det kan ikke logges ☹)
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Access control 
 
 **XSPA Organization (Optional)**
@@ -135,6 +137,7 @@ En optionel angivelse af brugeren organisation, burde kun angives når
 det forskelligt fra XSPA Locality.
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Logging (also to MinLog)
 
 **XSPA Organization Id (Mandatory)**
@@ -142,6 +145,7 @@ det forskelligt fra XSPA Locality.
 Et nationalt id for brugerens organisation angivet som OID eller HL7 id.
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Logging *Anvendelse i en dansk kontekst*: Logning. Attributværdien giver i sig
 selv ikke mening i en dansk kontekst, men er den eneste kodede værdi der
 udpeger brugerens organisation som ikke er optionel.
@@ -152,6 +156,7 @@ En angivelse af typen af behandlingssted. Fast værdirum ('Hospital',
 'Pharmacy' etc.).
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Logging (also to MinLog)
 
 **XSPA Purpose of Use (Mandatory)**
@@ -160,6 +165,7 @@ Konteksten for adgangen, som kan have to faste værdier: "Alm.
 behandling", "Værdispring (emergency)".
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Access control and logging (also to MinLog)
 
 **XSPA Locality (Mandatory)**
@@ -167,6 +173,7 @@ behandling", "Værdispring (emergency)".
 Navnet på behandlingsstedet.
 
 *Source:* HP assertion from NCP-B
+
 *Suggested usage:* Logging (also to MinLog)
 
 **XUA Patient Id (Mandatory)**
@@ -176,6 +183,7 @@ nummeret, på sigt måske også eCPR-numre. Uddrages af Treatment
 Relationship Confirmation tokenet.
 
 *Source:* TRC assertion from NCP-B
+
 *Suggested usage:* Access control
 
 *Forslag*: Attributten skal kunne tolkes af STS og FMK mm. som skal
@@ -200,16 +208,19 @@ For eksempel:
 **NSIS AssuranceLevel or NIST AssuranceLevel (Mandatory)** 
 
 *Source:* XXXX
+
 *Suggested usage:* Access control
 
 **IDWS XUA SpecVersion (Mandatory)**
 
 *Source:* -
+
 *Suggested usage:* Protocol handling
 
 **EHDSI CountryOfCare (Mandatory)**
 
 *Source:*
+
 *Suggested usage:* Logging (also to MinLog)
 
 # Example Token (non-normative) \<TODO\>
