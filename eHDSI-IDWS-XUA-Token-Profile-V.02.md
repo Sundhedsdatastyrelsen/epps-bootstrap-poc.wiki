@@ -3,7 +3,7 @@
 | **Version** | **Initials** | **Changes** | **Date**   |
 |:------------|:-------------|:-------------|:-----------|
 | 0.1         | CHG          | First draft  | 11.06.2024 |
-| 0.2         | CHG          | Second draft | 28.08.2024 |
+| 0.2         | CHG          | Second draft | 30.08.2024 |
 
 # Introduction
 This token profile is based on the European [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions.
