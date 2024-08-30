@@ -307,6 +307,8 @@ Example:
 ```
 
 # Example Token (non-normative) \<TODO\>
+See the current WIP token here: https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/feature/adjusting-output-based-on-seb-bst/NCP-BST.xml
+
 
 # References
 
