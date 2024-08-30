@@ -176,13 +176,13 @@ An national identifier for the user's organization assigned by the country of tr
 Example:
 ```
 <saml:Attribute FriendlyName="XSPA Organization Id" Name="urn:oasis:names:tc:xspa:1.0:subject:organization-id">
-  <saml:AttributeValue>1.3.6.1.4.1.44938</saml:AttributeValue>
+  <saml:AttributeValue>urn:oid:1.3.6.1.4.1.44938</saml:AttributeValue>
 </saml:Attribute>
 ```
 
 **EHDSI Healthcare Facility Type (Mandatory)**
 
-An mandatory string denoting the type of healthcare facility, allowed values are: `Hospital`, `Resident Physician`, `Pharmacy` and `Other`.
+A mandatory string denoting the type of healthcare facility, allowed values are: `Hospital`, `Resident Physician`, `Pharmacy` and `Other`.
 
 *Source:* HP assertion from NCP-B
 
@@ -230,24 +230,16 @@ Example:
 
 **XUA Patient Id (Mandatory)**
 
-En unik patient Id for borgeren i en dansk kontekst. For nu CPR
-nummeret, på sigt måske også eCPR-numre. Uddrages af Treatment
-Relationship Confirmation tokenet.
+An identifier for the patient that is unique in a Danish context, encoded as `<patient_id>^^^&<OID>&ISO` where OID denotes the assigning authority.
+
+When using CPR-numbers as patient identifiers, the OID `1.2.208.176.1.2` (Danish civil registration system) SHOULD be used.
 
 *Source:* TRC assertion from NCP-B
 
 *Suggested usage:* Access control
 
-*Forslag*: Attributten skal kunne tolkes af STS og FMK mm. som skal
-kunne uddrage CPR nummeret. Den danske NCP danner selv en patient id som
-udleveres til den udenlandske NCP som en del af 'id traits
-handshaket'/patient discovery (XCPD) forud for servicekaldene. NCP skal
-kan derfor mappe patient id som blev udleveret til den udenlandske NCP
-(eller udleveres CPR?) til et CPR nummer. Forslag til encoding så krav
-til format af urn:oasis:names:tc:xacml:1.0:resource:resource-id
-overholdes:  
-\<patient_id\>^^^&\<OID\>&ISO, hvor \<OID\> angiver kode-systemet. For
-CPR-registeret anvendes '1.2.208.176.1.2'
+*Note*: The Danish NCP provides the European NCP form the country of treatment with a patient identifier as part of "id traits
+handshake" / patient discovery (XCPD) prior to service requests.
 
 For eksempel:
 
