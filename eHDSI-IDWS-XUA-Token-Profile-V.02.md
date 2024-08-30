@@ -1,5 +1,3 @@
-# eHDSI IDWS XUA Token Profile v02
-
 # Document History 
 
 | **Version** | **Initials** | **Changes** | **Date**   |
@@ -8,13 +6,13 @@
 | 0.2         | CHG          | Second draft | 28.08.2024 |
 
 # Introduction
-This token profile is based on [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions
+This token profile is based on the European [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions.
 
 ![image](https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/assets/80597629/0c91ea24-1c14-4ae0-9b5a-70407eed1642)
 
 The above example figure illustrates the intended use of the eHDSI IDWS XUA Token Profile. Thus the profile governs:
 
-1)  Bootstrap tokens issued by the Danish National Contact Point (NCP) - which are exchanged at a Security Token Server (STS)
+1)  Bootstrap tokens issued by the Danish National Contact Point (NCP) - which are to be exchanged at a Security Token Server (STS)
 2)  IDWS XUA identity tokens issued by an STS - which give access to an actual service (not depicted)
 
 Both type of tokens feature the same set of attributes and are subject to the same processing rules, but differ in audience.
@@ -47,15 +45,15 @@ The following attributes are employed in this profile.
 | EHDSI Healthcare Facility Type | urn:ehdsi:names:subject:healthcare-facility-type | Yes |
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
-| XUA Patient Id (fra TRC assertion) | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
+| XUA Patient Id | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
 | NSIS AssuranceLevel | htt</area>ps://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
 | EHDSI Country of Treatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
 
-\* Either an NSIS or an NIST AssuranceLevel must be included, but not both.
+\* Either an NSIS AssuranceLevel or an NIST AssuranceLevel must be included, but not both.
 
-## Attribute descriptions \<Work in Progress\>
+## Attribute descriptions
 
 **XSPA Subject (Mandatory)**
 
@@ -108,7 +106,7 @@ Example:
 **XSPA permissions (Optional)**
 En optional list of additional permissions given to the user by the European country of treatment that complement the user's structural `XSPA Role`. Service providers MAY choose to grant the user access based on these additional permissions in cases where access would not be granted through the structural role in itself.
 
-The permission list MUST be encoded as a multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes:
+The permission list MUST be encoded as a multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes from [HL7's Role-Based Access Control Healthcare Permission Catalog](https://confluence.hl7.org/download/attachments/104571102/HL7_V3_RBAC_R2_2010FEB.pdf?version=1&modificationDate=1614486392113&api=v2):
 
 |Permission code|Description|
 |:-------|:------|
@@ -136,6 +134,7 @@ Example:
 ```
 
 **EHDSI OnBehalfOf (Optional)**
+
 En optional indication that the user is acting on behalf of another user expressed through the other/delegating user's structural role. MUST be encoded as specified for `XSPA Role`. Beware that no other form of identification of the delegating user is provided. Service providers MAY choose to ignore this attribute.
 
 *Source:* HP assertion from NCP-B
@@ -152,6 +151,7 @@ Example:
 ```
 
 **XSPA Organization (Optional)**
+
 An optional string denoting the user's organization. Should only be included when the organization differs from the location of treatment (see `XSPA Locality`).
 
 *Source:* HP assertion from NCP-B
@@ -165,8 +165,8 @@ Example:
 </saml:Attribute>
 ```
 
-
 **XSPA Organization Id (Mandatory)**
+
 An national identifier for the user's organization assigned by the country of treatment, expressed as a URN-encoded OID or HL7 identifier.
 
 *Source:* HP assertion from NCP-B
@@ -181,6 +181,7 @@ Example:
 ```
 
 **EHDSI Healthcare Facility Type (Mandatory)**
+
 An mandatory string denoting the type of healthcare facility, allowed values are: `Hospital`, `Resident Physician`, `Pharmacy` and `Other`.
 
 *Source:* HP assertion from NCP-B
@@ -195,6 +196,7 @@ Example:
 ```
 
 **XSPA Purpose of Use (Mandatory)**
+
 The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3), where possible values are `TREATMENT` and `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`.
 
 *Source:* HP assertion from NCP-B
@@ -283,6 +285,7 @@ NIST Example:
 
 
 **IDWS XUA SpecVersion (Mandatory)**
+
 A constant value denoting the version of this specification. MUST be set to `eHDSI-IDWS-XUA-1.0`.
 
 *Source:* -
