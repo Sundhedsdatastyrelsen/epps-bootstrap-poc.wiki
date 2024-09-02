@@ -26,12 +26,14 @@ The `NameID` field (including its `Format` attribute) MUST be preserved as issue
 In order to be compliant with [IDWS-XUA] assertions adhering to this profile MUST be issued with `holder-of-key` semantics (where [eHDSI-SAML] is based on a `sender-vouches` approach). Thus the `SubjectConfirmation` field MUST contain the X509Certificate to which the assertion is cryptographically bound.
 
 ## Audience restriction
+
 Tokens MUST be audience restricted: 
 
 1) Bootstrap tokens MUST be audience restricted to the STS where they can be exchanged
 2) IDWS XUA identity tokens MUST be audience restricted to the actual service (or family of services) they give access to
 
 # SAML attributes
+
 The following attributes are employed in this profile.
 
 | **Friendly Name** | **Name** | **Mandatory** |
@@ -104,6 +106,7 @@ Example:
 ```
 
 **XSPA permissions (Optional)**
+
 En optional list of additional permissions given to the user by the European country of treatment that complement the user's structural `XSPA Role`. Service providers MAY choose to grant the user access based on these additional permissions in cases where access would not be granted through the structural role in itself.
 
 The permission list MUST be encoded as a multi-value SAML attribute, where each value is of the form `urn:oasis:names:tc:xspa:1.0:subject:hl7:permission:<permission>`, where `<permission>` MUST be one of the following permission codes from [HL7's Role-Based Access Control Healthcare Permission Catalog](https://confluence.hl7.org/download/attachments/104571102/HL7_V3_RBAC_R2_2010FEB.pdf?version=1&modificationDate=1614486392113&api=v2):
@@ -307,6 +310,7 @@ Example:
 ```
 
 # Example Token (non-normative) \<TODO\>
+
 See the current WIP token here: https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/feature/adjusting-output-based-on-seb-bst/NCP-BST.xml
 
 
