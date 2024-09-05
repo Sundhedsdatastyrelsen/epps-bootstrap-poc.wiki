@@ -76,21 +76,21 @@ Example:
 
 The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). MUST be set to one of following values from the ISCO-08 code system:
 
-| **Code** | **Display Name** |
-|:----|:----|
-|221| Medical Doctors| 
-|2221| Nursing professionals|
-|2222| Midwifery professionals|
-|2262| Pharmacists|
-|3213| Pharmaceutical technicians and assistants|
-|2261| Dentists|
-|2264| Physiotherapists|
-|2265| Dieticians and nutritionists|
-|2266| Audiologists and speech therapists|
-|2267| Optometrists and ophthalmic opticians|
-|3211| Medical imaging and therapeutic equipment technicians|
-|2269| Health professionals not elsewhere classified|
-|44| Other Clerical Support Workers|
+| **Code** | **Display Name** | _Possible mapping to Danish education code(s) (informative)_ |
+|:----|:----|:----|
+|221| Medical Doctors| 7170 ('Læge')|
+|2221| Nursing professionals| 5166 ('Sygeplejerske')|
+|2222| Midwifery professionals| 5175 ('Jordemoder')| 
+|2262| Pharmacists| ? |
+|3213| Pharmaceutical technicians and assistants| ? |
+|2261| Dentists| 5433 ('Tandlæge')|
+|2264| Physiotherapists| 5151 ('Fysioterapeut')|
+|2265| Dieticians and nutritionists| 5451 ('Klinisk diætist')|
+|2266| Audiologists and speech therapists| ? |
+|2267| Optometrists and ophthalmic opticians| 5176 ('Optometrist') and 4498 ('Optiker')|
+|3211| Medical imaging and therapeutic equipment technicians| 5158 ('Radiograf')|
+|2269| Health professionals not elsewhere classified| ? |
+|44| Other Clerical Support Workers| ? |
 
 *Source:* HP assertion from NCP-B
 
