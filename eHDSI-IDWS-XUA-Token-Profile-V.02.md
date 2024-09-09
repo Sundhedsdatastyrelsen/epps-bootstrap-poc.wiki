@@ -201,7 +201,7 @@ Example:
 
 **XSPA Purpose of Use (Mandatory)**
 
-The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3), where possible values are `TREATMENT` and `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`.
+The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3). MUST be set to either `TREATMENT` or `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`.
 
 *Source:* HP assertion from NCP-B
 
