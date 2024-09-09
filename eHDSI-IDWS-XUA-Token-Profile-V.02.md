@@ -75,7 +75,7 @@ Example:
 
 **XSPA Role (Mandatory)**
 
-The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1). MUST be set to one of following values from the ISCO-08 code system:
+The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1), where `codeSystem` must be set to `2.16.840.1.113883.2.9.6.2.7` (ISCO version 08) and `code` MUST be set to one of following values: 
 
 | **Code** | **Display Name** | _Possible mapping to Danish education code(s) (informative)_ |
 |:----|:----|:----|
