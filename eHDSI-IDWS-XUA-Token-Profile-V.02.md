@@ -51,6 +51,7 @@ The following attributes are employed in this profile.
 | NSIS AssuranceLevel | htt</area>ps://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
+| IDWS XUA IssuancePolicy | urn:dk:healthcare:saml:IssuancePolicy | Yes |
 | EHDSI Country of Treatment | urn:dk:healthcare:saml:CountryOfTreatment | Yes |
 
 \* Either an NSIS AssuranceLevel or an NIST AssuranceLevel must be included, but not both.
@@ -293,6 +294,22 @@ Example:
   <saml:AttributeValue>eHDSI-IDWS-XUA-1.0</saml:AttributeValue>
 </saml:Attribute>
 ```
+
+**IDWS XUA IssuancePolicy (Mandatory)**
+
+Issuance policy for the token expressed as an URI string value. Token issuers MUST define their own issuance policy/policies and corresponding URI value(s).
+
+*Source:* Set by the token issuer based on local rules.
+
+*Suggested usage:* Access control
+
+Example:
+```
+<saml:Attribute FriendlyName="IDWS XUA IssuancePolicy" Name="urn:dk:healthcare:saml:IssuancePolicy">
+  <saml:AttributeValue>urn:dk:sosi:sts:eHDSI-strict</saml:AttributeValue>
+</saml:Attribute>
+```
+
 
 **EHDSI Country of Treatment (Mandatory)**
 
