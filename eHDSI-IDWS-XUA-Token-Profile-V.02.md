@@ -243,7 +243,7 @@ When using CPR-numbers as patient identifiers, the OID `1.2.208.176.1.2` (Danish
 *Suggested usage:* Access control
 
 *Note*: The Danish NCP provides the European NCP form the country of treatment with a patient identifier as part of the "id traits
-handshake" / patient discovery (XCPD) that takes place prior to service requests.
+handshake" / patient discovery (XCPD) interaction that takes place prior to service requests.
 
 For eksempel:
 
