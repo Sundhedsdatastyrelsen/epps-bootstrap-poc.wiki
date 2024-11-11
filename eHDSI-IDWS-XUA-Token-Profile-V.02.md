@@ -4,6 +4,8 @@
 |:------------|:-------------|:-------------|:-----------|
 | 0.1         | CHG          | First draft  | 11.06.2024 |
 | 0.2         | CHG          | Second draft | 30.08.2024 |
+| 0.2.1     | CHG          | Fixed typos and shortcomings | 11.11.2024 |
+
 
 # Introduction
 This token profile is based on the European [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions.
@@ -47,7 +49,7 @@ The following attributes are employed in this profile.
 | EHDSI Healthcare Facility Type | urn:ehdsi:names:subject:healthcare-facility-type | Yes |
 | XSPA Purpose of Use | urn:oasis:names:tc:xspa:1.0:subject:purposeofuse | Yes |
 | XSPA Locality | urn:oasis:names:tc:xspa:1.0:environment:locality | Yes |
-| XUA Patient Id | urn:oasis:names:tc:xacml:1.0:resource:resource-id | Yes |
+| XUA Patient Id | urn:oasis:names:tc:xacml:2.0:resource:resource-id | Yes |
 | NSIS AssuranceLevel | htt</area>ps://data.gov.dk/concept/core/nsis/loa | Yes\* |
 | NIST AssuranceLevel | dk:gov:saml:attribute:AssuranceLevel | Yes\* |
 | IDWS XUA SpecVersion | urn:dk:healthcare:saml:SpecVersion | Yes |
@@ -101,7 +103,7 @@ Example:
 ```
 <saml:Attribute FriendlyName="XSPA Role" Name="urn:oasis:names:tc:xacml:2.0:subject:role">
   <saml:AttributeValue>
-    <Role xmlns="urn:hl7-org:v3" code="2221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Nursing professionals"/>
+    <Role xmlns="urn:hl7-org:v3" xsi:type=”CE” code="2221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Nursing professionals"/>
   </saml:AttributeValue>
 </saml:Attribute>
 ```
@@ -147,9 +149,9 @@ En optional indication that the user is acting on behalf of another user express
 
 Example:
 ```
-<saml:Attribute FriendlyName="XSPA Role" Name="urn:oasis:names:tc:xacml:2.0:subject:role">
+<saml:Attribute FriendlyName="EHDSI OnBehalfOf" Name="urn:ehdsi:names:subject:on-behalf-of">
   <saml:AttributeValue>
-    <Role xmlns="urn:hl7-org:v3" code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
+    <Role xmlns="urn:hl7-org:v3" xsi:type=”CE” code="221" codeSystem="2.16.840.1.113883.2.9.6.2.7" codeSystemName="ISCO" displayName="Medical Doctors"/>
   </saml:AttributeValue>
 </saml:Attribute>
 ```
@@ -211,8 +213,7 @@ Example:
 ```
 <saml:Attribute FriendlyName="XSPA Purpose of Use" Name=”urn:oasis:names:tc:xspa:1.0:subject:purposeofuse”>
   <saml:AttributeValue>
-    <PurposeOfUse xmlns=”urn:hl7-org:v3” xsi:type=”CE” code=”TREATMENT”     
-                  codeSystem=”urn:oasis:names:tc:xspa:1.0”/>
+    <PurposeOfUse xmlns=”urn:hl7-org:v3” xsi:type=”CE” code=”TREATMENT” codeSystem=”urn:oasis:names:tc:xspa:1.0”/>
   </saml:AttributeValue>
 </saml:Attribute>
 ```
@@ -238,7 +239,7 @@ An identifier for the patient that is unique in a Danish context, encoded as `<p
 
 When using CPR-numbers as patient identifiers, the OID `1.2.208.176.1.2` (Danish civil registration system) SHOULD be used.
 
-*Source:* TRC assertion from NCP-B
+*Source:* TRC assertion from NCP-B (XSPA subject attribute)
 
 *Suggested usage:* Access control
 
