@@ -77,7 +77,7 @@ Example:
 
 **XSPA Role (Mandatory)**
 
-The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1), where `codeSystem` must be set to `2.16.840.1.113883.2.9.6.2.7` (ISCO version 08) and `code` MUST be set to one of following values: 
+The role of the healthcare professional treating the patient encoded as specified in [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.1), where `xsi:type` MUST be set to `CE`, `codeSystem` MUST be set to `2.16.840.1.113883.2.9.6.2.7` (ISCO version 08), `codeSystemName` MUST be set to `ISCO` and `code` MUST be set to one of following values (`displayName` MAY be included and if so MUST match to the corresponding `code`): 
 
 | **Code** | **Display Name** | _Possible mapping to Danish education code(s) (informative)_ |
 |:----|:----|:----|
@@ -203,7 +203,7 @@ Example:
 
 **XSPA Purpose of Use (Mandatory)**
 
-The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3). MUST be set to either `TREATMENT` or `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`.
+The context for the user's request to access patient data encoded as specified by [https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3](https://profiles.ihe.net/ITI/TF/Volume2/ITI-40.html#3.40.4.1.2.3), MUST be set to either `TREATMENT` or `EMERGENCY` from the codesystem `urn:oasis:names:tc:xspa:1.0`. An `xsi:type` MUST be specified and set to `CE`. 
 
 *Source:* HP assertion from NCP-B
 
@@ -246,7 +246,7 @@ When using CPR-numbers as patient identifiers, the OID `1.2.208.176.1.2` (Danish
 *Note*: The Danish NCP provides the European NCP form the country of treatment with a patient identifier as part of the "id traits
 handshake" / patient discovery (XCPD) interaction that takes place prior to service requests.
 
-For eksempel:
+For example:
 
 ```
 <saml:Attribute Name="urn:oasis:names:tc:xacml:2.0:resource:resource-id">
