@@ -15,7 +15,7 @@ This token profile is based on the European [eHDSI-SAML] and defines format and 
 The above example figure illustrates the intended use of the eHDSI IDWS XUA Token Profile. Thus the profile governs:
 
 1)  Bootstrap tokens issued by the Danish National Contact Point (NCP) - which are to be exchanged at a Security Token Server (STS)
-2)  IDWS XUA identity tokens issued by an STS - which give access to an actual service (not depicted)
+2)  IDWS XUA identity tokens issued by an STS - which give access to an actual service (WSP)
 
 Both type of tokens feature the same set of attributes and are subject to the same processing rules, but differ in audience.
 
