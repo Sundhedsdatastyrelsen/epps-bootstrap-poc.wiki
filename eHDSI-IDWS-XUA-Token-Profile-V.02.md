@@ -23,7 +23,7 @@ Both type of tokens feature the same set of attributes and are subject to the sa
 
 ## Subject
 
-The `NameID` field (including its `Format` attribute) MUST be preserved as issued by the European country's NCP to ensure backward-traceability.
+The `NameID` field (including its `Format` attribute) MUST be preserved as issued by the European country's NCP to ensure backward-traceability. Thus, the `NameID` field value MAY be used by services as unique user identifier (at least for the given country B) . 
 
 In order to be compliant with [IDWS-XUA] assertions adhering to this profile MUST be issued with `holder-of-key` semantics (where [eHDSI-SAML] is based on a `sender-vouches` approach). Thus the `SubjectConfirmation` field MUST contain the X509Certificate to which the assertion is cryptographically bound.
 
