@@ -5,7 +5,7 @@
 | 0.1         | CHG          | First draft  | 11.06.2024 |
 | 0.2         | CHG          | Second draft | 30.08.2024 |
 | 0.2.1     | CHG          | Fixed typos and shortcomings | 11.11.2024 |
-
+| 0.2.2     | CHG          | Expanded 'Subject' section | 14.11.2024 |
 
 # Introduction
 This token profile is based on the European [eHDSI-SAML] and defines format and processing rules for SAML assertions used in cross-border access to services within the Danish healthcare sector. The [eHDSI-SAML] specification defines three different kinds of tokens: An *HP Identity Assertion* (where HP stands for Healthcare Professional), a *Treatment Relationship Confirmation Assertion* (TRC) and a *Next of Kin Identity Assertion*. Attribute values for tokens adhering to this token profile are based on attributes from the HP and TRC assertions.
@@ -23,7 +23,15 @@ Both type of tokens feature the same set of attributes and are subject to the sa
 
 ## Subject
 
-The `NameID` field (including its `Format` attribute) MUST be preserved as issued by the European country's NCP to ensure backward-traceability. Thus, the `NameID` field value MAY be used by services as unique user identifier (at least for the given country B) . 
+The `NameID` field (including its `Format` attribute) MUST be preserved as issued by the European country's NCP to ensure backward-traceability. Thus, the `NameID` field value MAY be used by services as unique user identifier (at least for the given country B). 
+
+The following `NameID Format` values are allowed in [eHDSI-SAML] and are thus employed in this profile:
+
+| NameID Format |
+|:---|
+|urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified|
+|urn:oasis:names:tc:SAML:1.1:nameid-format:X509SubjectName|
+|urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress|
 
 In order to be compliant with [IDWS-XUA] assertions adhering to this profile MUST be issued with `holder-of-key` semantics (where [eHDSI-SAML] is based on a `sender-vouches` approach). Thus the `SubjectConfirmation` field MUST contain the X509Certificate to which the assertion is cryptographically bound.
 
