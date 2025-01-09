@@ -335,11 +335,12 @@ Example:
 </saml:Attribute>
 ```
 
-# Example Token (non-normative)>
+# Example Tokens (non-normative)
 
-See the current WIP token here: https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/output/ncp-assertion2.xml
+Minimal NCP token (only mandatory attributes included): https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/input/NCP-BST-minimal.xml 
+Maximal NCP token (all optional attributes included): https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/input/NCP-BST-maximal.xml
 
-Note that the token is based on test data and quality of this test data can vary greatly from file to file.
+**Note**: The examples do not have a valid signature (for now).
 
 # References
 
