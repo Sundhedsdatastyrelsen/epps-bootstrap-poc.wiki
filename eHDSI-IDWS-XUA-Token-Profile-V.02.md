@@ -335,10 +335,11 @@ Example:
 </saml:Attribute>
 ```
 
-# Example Token (non-normative) \<TODO\>
+# Example Token (non-normative)>
 
-See the current WIP token here: https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/feature/adjusting-output-based-on-seb-bst/NCP-BST.xml
+See the current WIP token here: https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/output/ncp-assertion2.xml
 
+Note that the token is based on test data and quality of this test data can vary greatly from file to file.
 
 # References
 
