@@ -338,6 +338,7 @@ Example:
 # Example Tokens (non-normative)
 
 Minimal NCP token (only mandatory attributes included): https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/input/NCP-BST-minimal.xml 
+
 Maximal NCP token (all optional attributes included): https://github.com/Sundhedsdatastyrelsen/epps-bootstrap-poc/blob/main/input/NCP-BST-maximal.xml
 
 **Note**: The examples do not have a valid signature (for now).
